@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 
@@ -18,10 +18,25 @@ import Link from "next/link";
  * background with no shapes or circles visible.
  * ─────────────────────────────────────────────────────────────────────────────
  */
+/*
+ * MoonPhoto — right-side editorial image for the hero.
+ * Place a high-resolution lunar photograph at /public/images/lunocrete-moon-hero.jpg.
+ *
+ * Preloads via JS Image() before adding any <img> to the DOM.
+ * This prevents Safari from ever displaying a broken-image placeholder icon,
+ * because the <img> element is only mounted once the file is confirmed to exist.
+ */
 function MoonPhoto() {
-  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
-  if (failed) return null;
+  useEffect(() => {
+    const img = new Image();
+    img.onload  = () => setReady(true);
+    img.onerror = () => { /* file absent — hero background handles atmosphere */ };
+    img.src = "/images/lunocrete-moon-hero.jpg";
+  }, []);
+
+  if (!ready) return null;
 
   return (
     <div
@@ -37,13 +52,11 @@ function MoonPhoto() {
         style={{
           objectFit: "cover",
           objectPosition: "center center",
-          /* Fade left edge to blend with hero background; right edge can bleed */
           maskImage:
             "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 15%, rgba(0,0,0,0.7) 32%, black 55%)",
           WebkitMaskImage:
             "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 15%, rgba(0,0,0,0.7) 32%, black 55%)",
         }}
-        onError={() => setFailed(true)}
         draggable={false}
       />
     </div>
@@ -100,8 +113,9 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* Moon photograph — right-side editorial image */}
-      <MoonPhoto />
+      {/* Moon photograph — right-side editorial image.
+          Uncomment once /public/images/lunocrete-moon-hero.jpg is in place. */}
+      {/* <MoonPhoto /> */}
 
       {/* Readability gradient — left-weighted; ensures text legibility */}
       <div

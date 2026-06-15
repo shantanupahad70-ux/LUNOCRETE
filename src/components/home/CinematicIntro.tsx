@@ -172,7 +172,6 @@ export default function CinematicIntro() {
           muted
           playsInline
           preload="metadata"
-          poster="/images/lunocrete-intro-poster.jpg"
           aria-hidden="true"
           onPlaying={() => setVideoPlaying(true)}
           onTimeUpdate={() => {
@@ -181,8 +180,13 @@ export default function CinematicIntro() {
               revealLogo();
             }
           }}
+          onError={(e) => {
+            if (process.env.NODE_ENV === "development") {
+              console.error("[CinematicIntro] video error", e);
+            }
+          }}
         >
-          <source src="/videos/lunocrete-intro.webm" type="video/webm" />
+          {/* WebM source is optional — only add if /public/videos/lunocrete-intro.webm exists */}
           <source src="/videos/lunocrete-intro.mp4" type="video/mp4" />
         </video>
       )}
