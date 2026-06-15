@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     "premium concrete finishes",
     "concrete tiles India",
   ],
+  metadataBase: new URL("https://lunocrete.com"),
   authors: [{ name: "Lunocrete LLP" }],
   creator: "Lunocrete LLP",
   openGraph: {
