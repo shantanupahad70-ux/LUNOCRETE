@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed, DM_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import MoonCursor from "@/components/ui/MoonCursor";
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -97,6 +98,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className="bg-[#F5F3EE] text-[#1A1816] antialiased overflow-x-hidden">
+        <MoonCursor />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

@@ -1,45 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-
-/*
- * ── Hero video ─────────────────────────────────────────────────────────────────
- * Drop files at:
- *   /public/videos/lunocrete-hero.webm   (preferred)
- *   /public/videos/lunocrete-hero.mp4
- *   /public/videos/lunocrete-hero-poster.jpg
- * ─────────────────────────────────────────────────────────────────────────────
- */
-function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    videoRef.current?.play().catch(() => {});
-  }, []);
-
-  return (
-    <video
-      ref={videoRef}
-      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-        loaded ? "opacity-100" : "opacity-0"
-      }`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      poster="/videos/lunocrete-hero-poster.jpg"
-      preload="none"
-      aria-hidden="true"
-      onCanPlayThrough={() => setLoaded(true)}
-    >
-      <source src="/videos/lunocrete-hero.webm" type="video/webm" />
-      <source src="/videos/lunocrete-hero.mp4" type="video/mp4" />
-    </video>
-  );
-}
 
 /*
  * ── Moon photograph ────────────────────────────────────────────────────────────
@@ -89,12 +52,18 @@ function MoonPhoto() {
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
-  const { scrollY }   = useScroll();
-  const contentY      = useTransform(scrollY, [0, 700], [0, -60]);
-  const heroOpacity   = useTransform(scrollY, [0, 600], [1, 0]);
+  /* Track scroll progress relative to this section (0 = top of viewport, 1 = fully off-screen).
+     Using target+offset so the parallelx / fade work regardless of page position. */
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY    = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   return (
     <section
+      id="homepage-start"
       ref={containerRef}
       className="relative min-h-screen flex flex-col justify-center overflow-hidden"
       style={{ backgroundColor: "#1C1A18" }}
@@ -130,11 +99,6 @@ export default function HeroSection() {
         }}
         aria-hidden="true"
       />
-
-      {/* Background video — overlays the static background when loaded */}
-      <div className="absolute inset-0" style={{ zIndex: 2 }}>
-        <HeroVideo />
-      </div>
 
       {/* Moon photograph — right-side editorial image */}
       <MoonPhoto />

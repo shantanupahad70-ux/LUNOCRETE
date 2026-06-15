@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CinematicIntro from "@/components/home/CinematicIntro";
 import HeroSection from "@/components/home/HeroSection";
 import MaterialIntro from "@/components/home/MaterialIntro";
 import CollectionsGrid from "@/components/home/CollectionsGrid";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <CinematicIntro />
       <HeroSection />
       <MaterialIntro />
       <CollectionsGrid />
