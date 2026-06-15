@@ -62,8 +62,10 @@ export default function LunocreteLogo({
       <img
         src="/logo.png"
         alt="Lunocrete LLP"
+        width={1920}
+        height={780}
         className={className}
-        style={filterStyle}
+        style={{ objectFit: "contain", objectPosition: "left center", ...filterStyle }}
         onError={() => setPngFailed(true)}
         draggable={false}
       />
