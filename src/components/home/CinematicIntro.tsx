@@ -87,7 +87,9 @@ export default function CinematicIntro() {
   const [videoReady, setVideoReady]   = useState(false);
   const [showLogo,   setShowLogo]     = useState(false);
   const logoShownRef   = useRef(false);
-  const pausedByObsRef = useRef(false); // true only when observer paused the video
+  /* hasEverPlayedRef: prevents the observer from pausing during the initial
+     hydration/load phase before the browser has rendered the first frame. */
+  const hasEverPlayedRef = useRef(false);
 
   /* ── Reveal logo ────────────────────────────────────────────────────────── */
   const revealLogo = () => {
@@ -105,15 +107,18 @@ export default function CinematicIntro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reducedMotion]);
 
-  /* ── Video play / pause via IntersectionObserver ─────────────────────────
+  /* ── Video loop / pause via IntersectionObserver ────────────────────────
    *
-   * Fix for "doesn't play on first load":
-   *   preload="auto"  →  browser downloads enough data to autoplay immediately.
-   *   onCanPlay       →  we call play() as soon as the browser says it's ready;
-   *                      autoPlay attribute is a hint but isn't guaranteed.
-   *   IntersectionObserver is only used to PAUSE when fully scrolled away, and
-   *   to RESUME when scrolled back. It does NOT handle the initial play — that
-   *   is done by onCanPlay.
+   * Behaviour:
+   *   • While intro is visible → video plays looped (loop attribute handles it)
+   *   • When scrolled away     → pause to save resources
+   *   • When scrolled back     → reset to frame 0 and play again from start
+   *
+   * hasEverPlayedRef prevents the observer's "not intersecting" branch from
+   * firing during the initial hydration cycle (before the page is painted),
+   * which would call pause() before the video has had a chance to start.
+   *
+   * Initial autoplay is handled by onCanPlay (more reliable than autoPlay attr).
    */
   useEffect(() => {
     const video = videoRef.current;
@@ -122,14 +127,15 @@ export default function CinematicIntro() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (pausedByObsRef.current) {
-            pausedByObsRef.current = false;
+          /* Re-entering viewport: restart from frame 0 and loop */
+          if (hasEverPlayedRef.current) {
+            video.currentTime = 0;
             video.play().catch(() => {});
           }
+          /* If not yet played, onCanPlay handles the first play() call */
         } else {
-          /* Only pause if the video has already started playing */
-          if (!video.paused) {
-            pausedByObsRef.current = true;
+          /* Leaving viewport — only pause after video has actually started */
+          if (hasEverPlayedRef.current && !video.paused) {
             video.pause();
           }
         }
@@ -175,19 +181,21 @@ export default function CinematicIntro() {
           autoPlay
           muted
           playsInline
+          loop
           preload="auto"
           aria-hidden="true"
           onCanPlay={() => {
-            /* Primary play trigger on page load */
+            /* Primary play trigger on page load — more reliable than autoPlay attr */
             const v = videoRef.current;
             if (v) {
               v.play().catch(() => {
-                /* Blocked by browser policy — video stays hidden, fallback shows */
+                /* Blocked by browser policy — fallback background handles atmosphere */
               });
             }
           }}
           onPlaying={() => {
-            /* Video is actually rendering frames — reveal it */
+            /* Video is rendering frames — reveal it and mark as started */
+            hasEverPlayedRef.current = true;
             setVideoReady(true);
           }}
           onTimeUpdate={() => {
@@ -244,13 +252,14 @@ export default function CinematicIntro() {
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-5"
           >
-            {/* Official logo PNG — inverted to white */}
+            {/* Cropped logo — LUNOCRETE + LLP only, tagline strip removed.
+                Original logo.png is preserved for header/footer. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo.png"
+              src="/logo-intro.png"
               alt="Lunocrete LLP"
               width={1920}
-              height={780}
+              height={560}
               draggable={false}
               style={{
                 width: "clamp(200px, 30vw, 380px)",
