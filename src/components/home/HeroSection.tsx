@@ -114,8 +114,9 @@ export default function HeroSection() {
       />
 
       {/* Moon photograph — right-side editorial image.
-          Uncomment once /public/images/lunocrete-moon-hero.jpg is in place. */}
-      {/* <MoonPhoto /> */}
+          Renders only when /public/images/lunocrete-moon-hero.jpg exists.
+          Preloads via JS Image() so no broken-image icon is ever shown. */}
+      <MoonPhoto />
 
       {/* Readability gradient — left-weighted; ensures text legibility */}
       <div
