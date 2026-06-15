@@ -96,7 +96,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#080808" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className="bg-[#080808] text-[#E8E7E2] antialiased overflow-x-hidden">
+      <body className="bg-[#F5F3EE] text-[#1A1816] antialiased overflow-x-hidden">
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

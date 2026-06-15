@@ -69,9 +69,10 @@ export default function ManufacturingProcess() {
   return (
     <section
       ref={sectionRef}
-      className="section-padding bg-[#0C0C0C] overflow-hidden"
+      className="section-padding overflow-hidden"
       id="process"
       aria-labelledby="process-heading"
+      style={{ backgroundColor: "#1C1A18" }}
     >
       <div className="container-site">
         {/* Header */}
@@ -79,7 +80,7 @@ export default function ManufacturingProcess() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
-            className="label-track text-[#3A3A3A] mb-5"
+            className="label-track-lt mb-5"
           >
             04 — Process
           </motion.p>
@@ -89,18 +90,18 @@ export default function ManufacturingProcess() {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="heading-section text-[#E8E7E2]"
+              className="heading-section text-[#E8E6E0]"
               style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
             >
               From Aggregate
               <br />
-              <span className="text-[#4A4A4A]">to Architecture</span>
+              <span className="text-[#4A4742]">to Architecture</span>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ delay: 0.3 }}
-              className="body-copy max-w-xs text-sm text-[#5A5A5A]"
+              className="body-copy-lt max-w-xs text-sm"
             >
               Eight stages of material development, from raw selection
               to finished architectural element.
@@ -111,9 +112,9 @@ export default function ManufacturingProcess() {
         {/* Desktop — horizontal timeline */}
         <div className="hidden lg:block">
           {/* Progress line */}
-          <div className="relative h-px bg-[#1C1C1C] mb-12">
+          <div className="relative h-px bg-[#2A2724] mb-12">
             <motion.div
-              className="absolute left-0 top-0 h-full bg-[#3A3A3A]"
+              className="absolute left-0 top-0 h-full bg-[#4A4742]"
               style={{ width: lineWidth }}
             />
           </div>
@@ -126,24 +127,24 @@ export default function ManufacturingProcess() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.1 + i * 0.07, duration: 0.6 }}
-                className={`cursor-pointer group`}
+                className="cursor-pointer group"
                 onClick={() => setActiveStep(i)}
               >
                 <div
                   className={`w-1.5 h-1.5 rounded-full mb-4 transition-all duration-300 ${
-                    activeStep === i ? "bg-[#AEADA8] scale-125" : "bg-[#2E2E2E] group-hover:bg-[#4A4A4A]"
+                    activeStep === i ? "bg-[#9A9692] scale-125" : "bg-[#3A3734] group-hover:bg-[#5A5752]"
                   }`}
                 />
                 <p
                   className={`font-mono text-[0.6rem] tracking-widest mb-2 transition-colors duration-200 ${
-                    activeStep === i ? "text-[#7A7975]" : "text-[#2E2E2E]"
+                    activeStep === i ? "text-[#7A7672]" : "text-[#3A3734]"
                   }`}
                 >
                   {s.step}
                 </p>
                 <p
                   className={`heading-section text-sm transition-colors duration-200 ${
-                    activeStep === i ? "text-[#E8E7E2]" : "text-[#3A3A3A] group-hover:text-[#5A5A5A]"
+                    activeStep === i ? "text-[#E8E6E0]" : "text-[#4A4742] group-hover:text-[#6A6762]"
                   }`}
                 >
                   {s.title}
@@ -158,10 +159,10 @@ export default function ManufacturingProcess() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="mt-10 p-8 border border-[#1C1C1C] max-w-2xl"
+            className="mt-10 p-8 border border-[#2A2724] max-w-2xl"
           >
-            <p className="heading-section text-[#E8E7E2] text-xl mb-3">{steps[activeStep].title}</p>
-            <p className="body-copy text-sm text-[#5A5A5A] leading-relaxed">
+            <p className="heading-section text-[#E8E6E0] text-xl mb-3">{steps[activeStep].title}</p>
+            <p className="body-copy-lt text-sm leading-relaxed">
               {steps[activeStep].description}
             </p>
           </motion.div>
@@ -175,14 +176,14 @@ export default function ManufacturingProcess() {
               initial={{ opacity: 0, x: -20 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.05 + i * 0.06, duration: 0.6 }}
-              className="grid grid-cols-[3rem_1fr] gap-4 py-6 border-b border-[#1C1C1C]"
+              className="grid grid-cols-[3rem_1fr] gap-4 py-6 border-b border-[#2A2724]"
             >
               <div>
-                <p className="font-mono text-[0.62rem] text-[#3A3A3A] tracking-widest">{s.step}</p>
+                <p className="font-mono text-[0.62rem] text-[#4A4742] tracking-widest">{s.step}</p>
               </div>
               <div>
-                <p className="heading-section text-[#E8E7E2] text-base mb-2">{s.title}</p>
-                <p className="body-copy text-sm text-[#4A4A4A]">{s.description}</p>
+                <p className="heading-section text-[#E8E6E0] text-base mb-2">{s.title}</p>
+                <p className="body-copy-lt text-sm">{s.description}</p>
               </div>
             </motion.div>
           ))}

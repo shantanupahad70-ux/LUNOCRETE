@@ -56,13 +56,13 @@ const placeholderProjects = [
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[#080808] pt-24">
+    <div className="min-h-screen bg-[#F5F3EE] pt-24">
       <div className="container-site section-padding-sm">
-        <p className="label-track text-[#3A3A3A] mb-5">Projects</p>
-        <h1 className="heading-section text-[#E8E7E2] mb-5" style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}>
+        <p className="label-track mb-5">Projects</p>
+        <h1 className="heading-section text-[#1A1816] mb-5" style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}>
           Applications
         </h1>
-        <p className="body-copy text-sm text-[#5A5A5A] max-w-lg">
+        <p className="body-copy text-sm max-w-lg">
           Material studies, concept applications and project imagery. Project photography
           will be added as Lunocrete installations are completed.
         </p>
@@ -78,8 +78,8 @@ export default function ProjectsPage() {
               key={cat}
               className={`label-track text-[0.65rem] px-4 py-2 border transition-colors duration-200 ${
                 cat === "All"
-                  ? "border-[#3A3A3A] text-[#E8E7E2]"
-                  : "border-[#1C1C1C] text-[#3A3A3A] hover:border-[#2A2A2A] hover:text-[#5A5A5A]"
+                  ? "border-[#9A9692] text-[#1A1816]"
+                  : "border-[#D5D1C8] text-[#9A9692] hover:border-[#C5C1B8] hover:text-[#7A7672]"
               }`}
             >
               {cat}
@@ -92,35 +92,36 @@ export default function ProjectsPage() {
       <div className="container-site mb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {placeholderProjects.map((project) => (
-            <div key={project.id} className="group border border-[#1C1C1C] hover:border-[#2A2A2A] transition-colors">
+            <div key={project.id} className="group border border-[#D5D1C8] hover:border-[#C5C1B8] transition-colors">
               {/* Image placeholder */}
-              <div className="aspect-[4/3] img-placeholder relative overflow-hidden">
+              <div className="aspect-[4/3] relative overflow-hidden"
+                style={{ background: "linear-gradient(135deg, #E0DDD5 0%, #CECCBF 100%)" }}>
                 <div className="absolute inset-0 flex flex-col items-end justify-end p-4">
-                  <span className="tag bg-[#080808]/80">{project.category}</span>
+                  <span className="tag bg-[#F5F3EE]/90">{project.category}</span>
                 </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-400" />
+                <div className="absolute inset-0 bg-[#1A1816]/0 group-hover:bg-[#1A1816]/5 transition-colors duration-400" />
               </div>
 
               <div className="p-6">
-                <p className="label-track text-[0.6rem] text-[#2E2E2E] mb-2">{project.tag}</p>
-                <h2 className="heading-section text-[#E8E7E2] text-base mb-2">{project.title}</h2>
-                <p className="body-copy text-xs text-[#4A4A4A]">{project.description}</p>
+                <p className="label-track text-[0.6rem] mb-2">{project.tag}</p>
+                <h2 className="heading-section text-[#1A1816] text-base mb-2">{project.title}</h2>
+                <p className="body-copy text-xs">{project.description}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="body-copy text-xs text-[#2E2E2E] mt-6">
+        <p className="body-copy text-xs text-[#B8B4AC] mt-6">
           * All images shown are concept applications and material studies. Not images of completed Lunocrete installations unless marked otherwise.
         </p>
       </div>
 
       {/* CTA */}
-      <div className="bg-[#0C0C0C] border-t border-[#1C1C1C]">
+      <div className="bg-[#EDEAE3] border-t border-[#D5D1C8]">
         <div className="container-site py-16 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
           <div>
-            <p className="heading-section text-[#E8E7E2] text-xl mb-2">Specify Lunocrete for Your Project</p>
-            <p className="body-copy text-sm text-[#4A4A4A]">We work with architects and designers from early specification through to delivery.</p>
+            <p className="heading-section text-[#1A1816] text-xl mb-2">Specify Lunocrete for Your Project</p>
+            <p className="body-copy text-sm">We work with architects and designers from early specification through to delivery.</p>
           </div>
           <div className="flex flex-wrap gap-4">
             <Link href="/contact?type=project" className="btn-primary">Discuss a Project</Link>

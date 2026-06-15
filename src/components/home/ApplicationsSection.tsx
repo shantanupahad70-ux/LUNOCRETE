@@ -78,13 +78,13 @@ export default function ApplicationsSection() {
   const current = applications.find((a) => a.id === active) || applications[0];
 
   return (
-    <section className="section-padding bg-[#080808]" id="applications" aria-labelledby="applications-heading">
+    <section className="section-padding bg-[#EDEAE3]" id="applications" aria-labelledby="applications-heading">
       <div className="container-site">
         <div ref={sectionRef} className="mb-14">
           <motion.p
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
-            className="label-track text-[#3A3A3A] mb-5"
+            className="label-track mb-5"
           >
             05 — Applications
           </motion.p>
@@ -93,7 +93,7 @@ export default function ApplicationsSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="heading-section text-[#E8E7E2]"
+            className="heading-section text-[#1A1816]"
             style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
           >
             Concrete in Context
@@ -112,15 +112,15 @@ export default function ApplicationsSection() {
                 onClick={() => setActive(app.id)}
                 className={`flex flex-col items-start gap-3 p-5 border text-left transition-all duration-300 group ${
                   active === app.id
-                    ? "border-[#3A3A3A] bg-[#111111]"
-                    : "border-[#1C1C1C] hover:border-[#2A2A2A] hover:bg-[#0E0E0E]"
+                    ? "border-[#C5C1B8] bg-[#F5F3EE]"
+                    : "border-[#D5D1C8] hover:border-[#C5C1B8] hover:bg-[#E8E5DE]"
                 }`}
                 aria-pressed={active === app.id}
               >
                 <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
                   <g
                     className={`transition-colors duration-200 ${
-                      active === app.id ? "text-[#AEADA8]" : "text-[#3A3A3A] group-hover:text-[#5A5A5A]"
+                      active === app.id ? "text-[#4A4642]" : "text-[#9A9692] group-hover:text-[#7A7672]"
                     }`}
                   >
                     {app.svgIcon}
@@ -128,7 +128,7 @@ export default function ApplicationsSection() {
                 </svg>
                 <span
                   className={`heading-section text-base transition-colors duration-200 ${
-                    active === app.id ? "text-[#E8E7E2]" : "text-[#3A3A3A] group-hover:text-[#5A5A5A]"
+                    active === app.id ? "text-[#1A1816]" : "text-[#7A7672] group-hover:text-[#4A4642]"
                   }`}
                 >
                   {app.name}
@@ -148,25 +148,23 @@ export default function ApplicationsSection() {
                 transition={{ duration: 0.4 }}
               >
                 {/* Visual placeholder */}
-                <div className="relative aspect-[4/3] img-placeholder mb-6 overflow-hidden">
+                <div className="relative aspect-[4/3] mb-6 overflow-hidden border border-[#D5D1C8]"
+                  style={{ background: "linear-gradient(135deg, #E0DDD5 0%, #D0CEC6 100%)" }}>
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <svg viewBox="0 0 200 150" className="w-32 h-24 opacity-15" aria-hidden="true">
-                      <rect width="200" height="150" fill="#252525" />
-                      <g className="text-[#AEADA8]">
-                        {current.svgIcon}
-                      </g>
+                    <svg viewBox="0 0 24 24" className="w-10 h-10 text-[#B8B4AC]" fill="none" aria-hidden="true">
+                      {current.svgIcon}
                     </svg>
                   </div>
                   <div className="absolute top-4 left-4">
-                    <span className="label-track text-[0.58rem] text-[#2E2E2E]">Application visualisation</span>
+                    <span className="label-track text-[0.58rem]">Application visualisation</span>
                   </div>
                   <div className="absolute bottom-4 right-4">
-                    <span className="label-track text-[0.58rem] text-[#2E2E2E]">Image coming soon</span>
+                    <span className="label-track text-[0.58rem]">Image coming soon</span>
                   </div>
                 </div>
 
-                <h3 className="heading-section text-[#E8E7E2] text-2xl mb-4">{current.name}</h3>
-                <p className="body-copy text-sm text-[#5A5A5A] leading-relaxed">{current.description}</p>
+                <h3 className="heading-section text-[#1A1816] text-2xl mb-4">{current.name}</h3>
+                <p className="body-copy text-sm leading-relaxed">{current.description}</p>
 
                 <div className="mt-6">
                   <a href="/contact?type=project" className="btn-ghost">

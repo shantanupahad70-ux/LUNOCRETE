@@ -24,16 +24,20 @@ export default function CustomDesignCTA() {
       className="relative section-padding overflow-hidden"
       id="custom"
       aria-labelledby="custom-heading"
-      style={{ background: "linear-gradient(135deg, #111111 0%, #0E0E0E 100%)" }}
+      style={{ backgroundColor: "#E4E0D8" }}
     >
-      {/* Background geometry */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <svg viewBox="0 0 1440 600" className="w-full h-full opacity-[0.04]" preserveAspectRatio="xMidYMid slice">
-          <circle cx="1200" cy="300" r="400" fill="none" stroke="#AEADA8" strokeWidth="1" />
-          <circle cx="1200" cy="300" r="280" fill="none" stroke="#AEADA8" strokeWidth="0.5" />
-          <circle cx="1200" cy="300" r="150" fill="none" stroke="#AEADA8" strokeWidth="0.5" />
-          <line x1="800" y1="0" x2="1600" y2="600" stroke="#AEADA8" strokeWidth="0.5" />
-          <line x1="800" y1="600" x2="1600" y2="0" stroke="#AEADA8" strokeWidth="0.5" />
+      {/* Subtle aggregate pattern — architectural, not orbital */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.06]" aria-hidden="true">
+        <svg viewBox="0 0 1440 600" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
+          {/* Precision grid — engineering drawing aesthetic */}
+          {[...Array(20)].map((_, i) => (
+            <line key={`v-${i}`} x1={i * 76} y1="0" x2={i * 76} y2="600"
+              stroke="#1A1816" strokeWidth="0.4" />
+          ))}
+          {[...Array(10)].map((_, i) => (
+            <line key={`h-${i}`} x1="0" y1={i * 67} x2="1440" y2={i * 67}
+              stroke="#1A1816" strokeWidth="0.4" />
+          ))}
         </svg>
       </div>
 
@@ -44,7 +48,7 @@ export default function CustomDesignCTA() {
             <motion.p
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
-              className="label-track text-[#3A3A3A] mb-6"
+              className="label-track mb-6"
             >
               07 — Custom Design
             </motion.p>
@@ -54,19 +58,19 @@ export default function CustomDesignCTA() {
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="heading-section text-[#E8E7E2] mb-8"
+              className="heading-section text-[#1A1816] mb-8"
               style={{ fontSize: "clamp(2rem, 5vw, 4.5rem)" }}
             >
               Develop a
               <br />
-              <span className="text-gradient">Custom Surface</span>
+              <span className="text-[#7A7672]">Custom Surface</span>
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="body-copy text-sm text-[#5A5A5A] mb-8 max-w-md"
+              className="body-copy text-sm mb-8 max-w-md"
             >
               We work closely with architects, interior designers and project consultants to
               develop surfaces that exist only for their project. From initial material
@@ -97,7 +101,7 @@ export default function CustomDesignCTA() {
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="label-track text-[#3A3A3A] mb-6"
+              className="label-track mb-6"
             >
               Capabilities
             </motion.p>
@@ -108,10 +112,10 @@ export default function CustomDesignCTA() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ delay: 0.25 + i * 0.06 }}
-                  className="flex items-center gap-4 py-3.5 border-b border-[#1C1C1C]"
+                  className="flex items-center gap-4 py-3.5 border-b border-[#C8C4BC]"
                 >
-                  <span className="w-5 h-px bg-[#3A3A3A] flex-shrink-0" />
-                  <span className="text-[#5A5A5A] text-sm font-light">{cap}</span>
+                  <span className="w-5 h-px bg-[#9A9692] flex-shrink-0" />
+                  <span className="text-[#4A4642] text-sm font-light">{cap}</span>
                 </motion.div>
               ))}
             </div>

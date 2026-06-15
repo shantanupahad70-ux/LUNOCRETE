@@ -6,14 +6,14 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#080808] pt-24">
+    <div className="min-h-screen bg-[#F5F3EE] pt-24">
       <div className="container-narrow section-padding">
-        <p className="label-track text-[#3A3A3A] mb-5">Legal</p>
-        <h1 className="heading-section text-[#E8E7E2] mb-8" style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}>
+        <p className="label-track mb-5">Legal</p>
+        <h1 className="heading-section text-[#1A1816] mb-8" style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}>
           Terms of Use
         </h1>
         <div className="space-y-6">
-          <p className="body-copy text-sm text-[#5A5A5A]">Last updated: {new Date().getFullYear()}</p>
+          <p className="body-copy text-sm text-[#9A9692]">Last updated: {new Date().getFullYear()}</p>
 
           {[
             {
@@ -33,9 +33,9 @@ export default function TermsPage() {
               body: "Lunocrete LLP makes no warranties regarding the accuracy or completeness of information on this website. Use of this website is at your own risk.",
             },
           ].map((section) => (
-            <div key={section.title} className="border-t border-[#1C1C1C] pt-6">
-              <h2 className="heading-section text-[#E8E7E2] text-lg mb-3">{section.title}</h2>
-              <p className="body-copy text-sm text-[#5A5A5A]">{section.body}</p>
+            <div key={section.title} className="border-t border-[#D5D1C8] pt-6">
+              <h2 className="heading-section text-[#1A1816] text-lg mb-3">{section.title}</h2>
+              <p className="body-copy text-sm">{section.body}</p>
             </div>
           ))}
         </div>

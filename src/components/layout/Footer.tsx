@@ -30,20 +30,20 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#080808] border-t border-[#1C1C1C]">
+    <footer style={{ backgroundColor: "#1C1A18" }} className="border-t border-[#2A2724]">
       {/* Main footer */}
       <div className="container-site py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-8">
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <LunocreteLogo className="h-8 w-auto mb-6" />
-            <p className="body-copy text-sm leading-relaxed max-w-xs mb-8">
+            <LunocreteLogo className="h-8 w-auto mb-6" color="light" />
+            <p className="body-copy-lt text-sm leading-relaxed max-w-xs mb-8">
               Architectural concrete surfaces engineered for strength and crafted for visual expression.
             </p>
-            <p className="label-track text-[#3A3A3A] text-[0.62rem] mb-2">Reach us</p>
+            <p className="label-track-lt text-[0.62rem] mb-2">Reach us</p>
             <a
               href="mailto:hello@lunocrete.com"
-              className="text-[#7A7975] hover:text-[#AEADA8] transition-colors text-sm font-light"
+              className="text-[#6A6762] hover:text-[#9A9692] transition-colors text-sm font-light"
             >
               hello@lunocrete.com
             </a>
@@ -52,13 +52,13 @@ export default function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category} className="lg:col-span-1">
-              <p className="label-track text-[0.62rem] text-[#4A4A4A] mb-5">{category}</p>
+              <p className="label-track-lt text-[0.62rem] text-[#4A4742] mb-5">{category}</p>
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-[#5A5A5A] hover:text-[#AEADA8] text-sm font-light transition-colors duration-200"
+                      className="text-[#5A5752] hover:text-[#9A9692] text-sm font-light transition-colors duration-200"
                     >
                       {link.label}
                     </Link>
@@ -71,19 +71,19 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-[#1A1A1A]">
+      <div className="border-t border-[#2A2724]">
         <div className="container-site py-5 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="label-track text-[0.6rem] text-[#3A3A3A]">
+          <p className="label-track-lt text-[0.6rem] text-[#3A3734]">
             © {new Date().getFullYear()} Lunocrete LLP. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="label-track text-[0.6rem] text-[#3A3A3A] hover:text-[#7A7975] transition-colors">
+            <Link href="/privacy" className="label-track-lt text-[0.6rem] text-[#3A3734] hover:text-[#7A7672] transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="label-track text-[0.6rem] text-[#3A3A3A] hover:text-[#7A7975] transition-colors">
+            <Link href="/terms" className="label-track-lt text-[0.6rem] text-[#3A3734] hover:text-[#7A7672] transition-colors">
               Terms
             </Link>
-            <span className="label-track text-[0.6rem] text-[#3A3A3A]">
+            <span className="label-track-lt text-[0.6rem] text-[#3A3734]">
               Crafted on Earth. Designed for Space.
             </span>
           </div>
